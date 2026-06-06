@@ -1,0 +1,84 @@
+.listing-detail {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    max-width: 800px;
+    width: 100%;
+
+    .listing {
+        width: 100%;
+        border: 1px #ddd solid;
+    }
+
+    .gallery {
+        height: 400px;
+    }
+
+    .action-bar {
+        background-color: #fff;
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 20px;
+        align-items:flex-start;
+
+        @media (max-width: 500px) {
+            flex-direction: column-reverse;
+        }
+
+        h1 {
+            margin: 0;
+            margin-right: 20px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 4px;
+
+            button {
+                height: 40px;
+                font-size: 16px;
+            }
+        }
+
+    }
+
+    .details {
+        padding: 0 20px 20px 20px;
+        background-color: #fff;
+
+        .details-upper {
+            display: flex;
+            align-items: center;
+        }
+
+        span {
+            display: block;
+
+            &.price {
+                font-size: 20px;
+            }
+        }
+
+        .delivery-options {
+            display: flex;
+            flex-direction: row;
+            gap: 12px;
+            font-size: 16px;
+            margin-left: 4dvh;
+            background-color: #f0f1f0;
+            padding: 10px 12px;
+            border-radius: 20px;
+        }
+
+        .description {
+            margin-top: 30px;
+
+            li p {
+                margin: 0;
+            }
+        }
+    }
+}

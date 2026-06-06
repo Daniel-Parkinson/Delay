@@ -1,0 +1,148 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id              Int               @id @default(autoincrement())
+  googleId        String            @unique
+  forename        String
+  surname         String
+  email           String
+  addressId       Int?
+  address         Address?          @relation(fields: [addressId], references: [id])
+  listings        Listing[]
+  watchedListings WatchedListings[]
+  viewedListings  ViewedListings[]
+  basketListings  BasketListings[]
+  orders          Order[]
+
+  @@map("Users")
+}
+
+model Address {
+  id       Int     @id @default(autoincrement())
+  number   Int?
+  name     String?
+  street   String
+  town     String
+  locality String
+  postcode String
+  country  String
+  users    User[]
+}
+
+model Listing {
+  id             Int               @id @default(autoincrement())
+  title          String
+  description    String
+  price          Decimal           @db.Decimal(12, 2)
+  hasCollection  Boolean
+  hasDelivery    Boolean
+  postageCost    Decimal?          @db.Decimal(12, 2)
+  status         ListingStatus     @relation(fields: [statusId], references: [id])
+  statusId       Int               @default(0)
+  author         User              @relation(fields: [authorId], references: [id])
+  authorId       Int
+  images         ListingImage[]
+  createdDate    DateTime          @default(now())
+  categoryId     Int
+  category       Category          @relation(fields: [categoryId], references: [id])
+  watchingUsers  WatchedListings[]
+  viewedUsers    ViewedListings[]
+  watchCount     Int               @default(0)
+  viewCount      Int               @default(0)
+  order          Order?            @relation(fields: [orderId], references: [id])
+  orderId        Int?
+  basketListings BasketListings[]
+  orderLines     OrderLine[]
+}
+
+model ListingStatus {
+  id          Int       @id
+  name        String
+  description String
+  listings    Listing[]
+}
+
+model ListingImage {
+  id        Int     @id @default(autoincrement())
+  main      Boolean @default(false)
+  mimeType  String
+  fileName  String
+  content   Bytes   @db.ByteA
+  listing   Listing @relation(fields: [listingId], references: [id])
+  listingId Int
+  sortOrder Int     @default(0)
+}
+
+model Category {
+  id            Int       @id @unique @default(autoincrement())
+  name          String
+  listings      Listing[]
+  imageMimeType String?
+  imageBytes    Bytes?    @db.ByteA
+}
+
+model WatchedListings {
+  id          Int      @id @default(autoincrement())
+  user        User     @relation(fields: [userId], references: [id])
+  userId      Int
+  listing     Listing  @relation(fields: [listingId], references: [id])
+  listingId   Int
+  watchedDate DateTime @default(now())
+}
+
+model ViewedListings {
+  id         Int      @id @default(autoincrement())
+  user       User     @relation(fields: [userId], references: [id])
+  userId     Int
+  listing    Listing  @relation(fields: [listingId], references: [id])
+  listingId  Int
+  viewedDate DateTime @default(now())
+}
+
+model BasketListings {
+  id        Int     @id @default(autoincrement())
+  user      User    @relation(fields: [userId], references: [id])
+  userId    Int
+  listing   Listing @relation(fields: [listingId], references: [id])
+  listingId Int
+}
+
+model Order {
+  id          Int         @id @default(autoincrement())
+  reference   String
+  user        User        @relation(fields: [userId], references: [id])
+  userId      Int
+  listings    Listing[]
+  createdDate DateTime    @default(now())
+  orderLines  OrderLine[]
+}
+
+model OrderLine {
+  id              Int                 @id @default(autoincrement())
+  order           Order               @relation(fields: [orderId], references: [id])
+  orderId         Int
+  listing         Listing             @relation(fields: [listingId], references: [id])
+  listingId       Int
+  status          OrderLineStatus @relation(fields: [statusId], references: [id])
+  statusId        Int
+  deliveryOption  String
+}
+
+model OrderLineStatus {
+  id         Int         @id @default(autoincrement())
+  name       String
+  orderLines OrderLine[]
+}

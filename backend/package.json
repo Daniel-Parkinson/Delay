@@ -1,0 +1,39 @@
+{
+  "name": "delay-server",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node src/index.ts",
+    "start-tsx": "tsx src/index.ts",
+    "migrate:dev": "docker exec -it api npx prisma migrate dev"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@apollo/server": "^5.4.0",
+    "@as-integrations/express5": "^1.1.2",
+    "@prisma/adapter-pg": "^7.4.2",
+    "@prisma/client": "^7.4.2",
+    "@types/express": "^5.0.6",
+    "express": "^5.2.1",
+    "express-fileupload": "^1.5.2",
+    "google-auth-library": "^10.6.1",
+    "graphql": "^16.13.0",
+    "graphql-scalars": "^1.25.0",
+    "joi": "^18.0.2",
+    "meilisearch": "^0.58.0",
+    "sanitize-html": "^2.17.1",
+    "dotenv": "^17.4.2",
+    "prisma": "^7.8.0"
+  },
+  "devDependencies": {
+    "@types/express-fileupload": "^1.5.1",
+    "@types/node": "^25.9.1",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3"
+  }
+}

@@ -1,0 +1,16 @@
+.account-details {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    h1 {
+        margin-top: 60px;
+        font-weight: 200;
+        color: #666;
+        border-bottom: 2px #ddd solid;
+        padding: 0px 40px 20px 40px;
+    }
+}
+
+

@@ -1,0 +1,36 @@
+.account-nav {
+    display: flex;
+    justify-content: flex-end;
+    align-self: flex-end;
+    gap: 20px;
+    padding: 0 40px;
+    flex-wrap: wrap;
+
+    .nav-link {
+        padding: 10px 20px;
+        text-decoration: none;
+        color: #666;
+        background-color: #fff;
+        border-radius: 20px;
+        transition: all 0.2s;
+        box-sizing: border-box;
+
+        &.sign-out {
+            background-color: rgb(255, 107, 107);
+            color: #fff;
+            cursor: pointer;
+
+            &:hover {
+                background-color: rgb(255, 84, 84);
+            }
+        }
+
+        &.active {
+            background-color: #f0f1f0;
+        }
+
+        &:hover {
+            background-color: #f0f1f0;
+        }
+    }
+}

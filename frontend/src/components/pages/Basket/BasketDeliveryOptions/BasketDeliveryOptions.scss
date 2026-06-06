@@ -1,0 +1,27 @@
+.basket-delivery-options {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-self: flex-end;
+    height: 100%;
+    align-items: flex-end;
+    padding-right: 10px;
+    justify-content: center;
+    gap: 4px;
+    flex: 1;
+
+    .checkbox-group {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+
+        label {
+            width: 80px;
+        }
+
+        input[type=checkbox]{
+            width: 10px;
+            height: 20px;
+        }
+    }
+}

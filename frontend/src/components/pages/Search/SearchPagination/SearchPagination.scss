@@ -1,0 +1,27 @@
+.search-pagination {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 8px;
+    box-sizing: border-box;
+    margin-top: 20px;
+
+    a {
+        cursor: pointer;
+
+        .symbol {
+            transform: translateY(-1px);
+            display: inline-block;
+            font-weight: 600;
+        }
+
+        &.disabled {
+            color: #bbb;
+            cursor: not-allowed;
+
+            .symbol {
+                color: #bbb;
+            }
+        }
+    }
+}

@@ -1,0 +1,24 @@
+.loading-spinner-container {
+  display: flex;
+  justify-content: center;
+  flex: 1;
+}
+
+.loading-spinner {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: #ccc 4px solid;
+    border-bottom: rgba(0,0,0,0) 4px solid;
+    animation-name: spin;
+    animation-duration: 0.8s;
+    animation-iteration-count: infinite;
+    animation-timing-function: linear;
+    align-self: center;
+    justify-self: center;
+}
+
+@keyframes spin {
+  from {transform: rotate(0deg);}
+  to {transform: rotate(360deg);}
+}

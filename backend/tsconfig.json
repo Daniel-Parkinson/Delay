@@ -1,0 +1,17 @@
+{
+    "compilerOptions": {
+      "module": "nodenext",
+      "moduleResolution": "nodenext",
+      "target": "esnext",
+      "isolatedModules": true,
+      "esModuleInterop": true,
+      "noEmit": true,
+      "outDir": "dist",
+      "lib": [ "esnext" ],
+      "types": [ "node", "express" ],
+      "baseUrl": "./",
+      "allowImportingTsExtensions": true
+    },
+    "exclude": [ "node_modules" ],
+    "include": ["**/*.ts", "**/*.tsx"],
+  }

@@ -1,0 +1,25 @@
+.tiptap-rte {
+    width: 100%;
+
+    .editor {
+        border: #aaa 1px solid;
+        padding: 0px 20px;
+        border-radius: 0 0 10px 10px;
+        background-color: #fff;
+
+        li p {
+            margin: 0;
+        }
+    } 
+
+    .ProseMirror:focus {
+        outline: none;
+    } 
+
+    button {
+        background-color: unset;
+        border: none;
+        color: #666
+    }
+}
+

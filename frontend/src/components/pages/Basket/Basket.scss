@@ -1,0 +1,32 @@
+.basket-container {
+    display: flex;
+    flex-direction: row;
+    width: 80%;
+    max-width: 1600px;
+    gap: 20px;
+    margin-top: 60px;
+    @media (max-width: 900px) {
+        flex-direction: column;
+    }
+
+    .basket-items {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+
+        .no-basket-items {
+            background-color: #f0f1f0;
+            width: 100%;
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            span {
+                padding: 40px;
+            }
+        }
+    }
+}

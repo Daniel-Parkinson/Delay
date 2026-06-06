@@ -1,0 +1,27 @@
+.search-info {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #f0f1f0;
+    border: 1px #ddd solid;
+    padding: 10px 15px;
+    gap: 10%;
+
+    span {
+        flex: 1;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    select {
+        width: 180px;
+    }
+
+    .search-term {
+        @media (max-width: 900px) {
+            display: none;
+        }
+    }
+}

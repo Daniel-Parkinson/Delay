@@ -1,0 +1,80 @@
+.address-form {
+    margin: 0px 10px 0px 10px;
+    width: 40%;
+    min-width: 370px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 400px;
+
+    form {
+        width: 100%;
+    }
+
+    .divider {
+        border-top: 2px #ddd solid;
+        width: 100%;
+        margin: 20px 0px 20px 0px;
+    }
+
+    .input-group {
+        display: flex;
+        flex-direction: row;
+        margin: 10px 0px 10px 0px;
+        align-items: baseline;
+        width: 100%;
+
+        label {
+            width: 140px;
+        }
+
+        input {
+            width: calc(100% - 140px);
+        }
+
+        .input-and-error {
+            width: calc(100% - 140px);
+
+            input {
+                width: 100%;
+
+                &.input-error {
+                    border-color: #dd0000;
+
+                    &:focus {
+                        outline-color: #dd0000;
+                    }
+                }
+            }
+
+            span {
+                color: #dd0000;
+                font-size: 12px;
+                padding: 4px;
+            }
+        }
+    }
+
+    button {
+        float: right;
+        border-radius: 10px;
+        height: 40px;
+        width: calc(100% - 140px);
+        cursor: pointer;
+        margin-top: 10px;
+        padding: 4px 8px 4px 8px;
+        transition: all 0.1s;
+        border: none;
+        background-color: #de6b48;
+        color: #fff;
+        border-bottom: 2px solid #a33c1d;
+        filter: brightness(1);
+        font-family: "Titillium Web", sans-serif;
+        font-size: 16px;
+
+        &:hover {
+            filter: brightness(0.9);
+        }
+    }
+}

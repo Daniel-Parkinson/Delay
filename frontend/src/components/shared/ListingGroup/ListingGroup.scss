@@ -1,0 +1,34 @@
+.listing-group {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 40px;
+    border: #ddd 1px solid;
+    background-color: #f0f1f0;
+    padding: 20px;
+    border-radius: 20px;
+
+    h2 {
+        font-weight: 400;
+        color: #de6b48;
+        padding: 0px 12px;
+        border-bottom: 2px #ddd solid;
+        margin-top: 0px;
+    }
+
+    .listings {
+        display: flex;
+        flex-wrap: wrap;
+        width: calc(722px * 2);
+
+        
+        @media (max-width: 1470px) {
+            width: 722px;
+        }
+
+        @media (max-width: 700px) {
+            width: 372px;
+        }
+    }
+}

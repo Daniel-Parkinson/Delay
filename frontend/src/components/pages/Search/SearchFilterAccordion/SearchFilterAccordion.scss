@@ -1,0 +1,56 @@
+.checkbox-row {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+
+    input[type=checkbox] {
+        width: 20px;
+        height: 20px;
+        border-radius: 5px;
+    }
+
+    span {
+        padding-left: 6px;
+    }
+}
+
+.search-filter-accordion {
+    .accordion-header {
+        background-color: #fff;
+        width: 100%;
+        border-bottom: 1px #ddd solid;
+        z-index: 10;
+        position: relative;
+        padding: 4px 8px;
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        cursor: pointer;
+
+        span {
+            padding-left: 4px;
+            font-weight: 600;
+        }
+    }
+
+    .accordion-content {
+        width: 100%;
+        border-bottom: 1px #ddd solid;
+        z-index: 1;
+        padding: 4px 8px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        position: relative;
+        box-sizing: border-box;
+
+        &.hidden {
+            height: 0px;
+            overflow: hidden;
+            pointer-events: none;
+            padding: 0px 8px;
+            border: none;
+        }
+    }
+}

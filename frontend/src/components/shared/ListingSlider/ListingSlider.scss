@@ -1,0 +1,33 @@
+@use 'swiper/css';
+@use 'swiper/css/free-mode';
+@use 'swiper/css/scrollbar';
+
+.listing-slider {
+    overflow: auto;
+    margin-bottom: 40px;
+    width: 100%;
+
+    h2 {
+        font-weight: 200;
+        color: #666;
+        margin: 10px;
+        margin-bottom: 20px;
+        font-size: 32px;
+    }
+
+    .swiper-slide { 
+        width: auto !important; 
+    }
+
+    .swiper-wrapper {
+        padding-bottom: 20px;
+    }
+
+    .swiper-scrollbar{
+        background-color: unset;
+    }
+
+    .swiper-scrollbar-drag {
+        background-color: #de6b48;
+    }
+}

@@ -1,0 +1,36 @@
+.order-confirmation-container {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+
+    .order-confirmation {
+        width: 40%;
+        background-color: #f0f1f0;
+        border: #ddd 1px solid;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 20px;
+        padding: 40px 20px;
+        border-radius: 20px;
+
+        @media (max-width: 900px) {
+            width: 70%;
+        }
+
+        h1, h2 {
+            padding: 0;
+            margin: 0;
+            font-weight: 400;
+            color: #666
+        }
+
+        h2 {
+            font-weight: 300;
+        }
+    }
+}

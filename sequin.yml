@@ -1,0 +1,17 @@
+account:
+  name: "sequin"
+
+users:
+  - account: "${SEQUIN_USER}"
+    email: "${SEQUIN_EMAIL}"
+    password: "${SEQUIN_PASSWORD}"
+
+databases:
+  - name: "delay"
+    username: "${POSTGRES_USER}"
+    password: "${POSTGRES_PASSWORD}"
+    hostname: "postgres"
+    database: "delay"
+    port: 5432
+    slot_name: "sequin_slot"
+    publication_name: "sequin_pub"

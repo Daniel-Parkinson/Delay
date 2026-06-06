@@ -1,0 +1,35 @@
+.search-filter-container {
+    width: 300px;
+    background-color: #f0f1f0;
+    border: 1px #ddd solid;
+
+    @media (max-width: 1100px) {
+        width: 100%;
+    }
+
+    .title {
+        background-color: #de6b48;
+        width: 100%;
+        z-index: 10;
+        position: relative;
+        padding: 4px 8px;
+        text-align: center;
+        box-sizing: border-box;
+
+        span {
+            font-weight: 600;
+            text-align: center;
+            color: #fff;
+        }
+    }
+
+    .apply-button-container {
+        width: 100%;
+        display: flex;
+        flex-direction: row;
+        justify-content: flex-end;
+        box-sizing: border-box;
+        padding: 8px 8px;
+
+    }
+}
