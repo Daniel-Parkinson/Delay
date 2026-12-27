@@ -64,7 +64,7 @@ services:
       - sequin_redis_data:/data
 
   meilisearch:
-    image: getmeili/meilisearch:latest
+    image: getmeili/meilisearch:1.45.2
     ports:
       - "7700:7700"
     volumes:
