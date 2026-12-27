@@ -1,0 +1,12 @@
+{
+  "listing": {
+    "title": "Test Listing",
+    "description": "This is a listing on the website.",
+    "price": 129.99,
+    "postageCost": 4.99,
+    "hasCollection": true,
+    "hasDelivery": true,
+    "statusId": 0,
+    "categoryId": 1
+  }
+}
