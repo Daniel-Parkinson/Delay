@@ -79,7 +79,7 @@ services:
       - MEILI_MASTER_KEY=${MEILI_MASTER_KEY}
 
   meili-init:
-    restart: always
+    restart: no
     image: curlimages/curl:latest
     depends_on:
       - meilisearch
