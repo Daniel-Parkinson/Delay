@@ -2,6 +2,7 @@ name: delay
 
 services:
   sequin:
+    restart: always
     image: sequin/sequin:latest
     pull_policy: always
     ports:
@@ -32,6 +33,7 @@ services:
         condition: service_healthy
 
   postgres:
+    restart: always
     image: postgres:16
     ports:
       - "7377:5432"
@@ -54,6 +56,7 @@ services:
       start_interval: 1s
 
   sequin_redis:
+    restart: always
     image: redis:7
     ports:
       - "7378:6379"
@@ -64,6 +67,7 @@ services:
       - sequin_redis_data:/data
 
   meilisearch:
+    restart: always
     image: getmeili/meilisearch:v1.45.2
     ports:
       - "7700:7700"
@@ -75,6 +79,7 @@ services:
       - MEILI_MASTER_KEY=${MEILI_MASTER_KEY}
 
   meili-init:
+    restart: always
     image: curlimages/curl:latest
     depends_on:
       - meilisearch
@@ -85,6 +90,7 @@ services:
       - ./init-scripts/meilisearch-init.sh:/init-scripts/meilisearch-init.sh
 
   api:
+    restart: always
     build: ./backend
     container_name: api
     depends_on:
@@ -105,6 +111,7 @@ services:
       - "7379:4000"
 
   frontend:
+    restart: always
     build: ./frontend
     container_name: frontend
     depends_on:
